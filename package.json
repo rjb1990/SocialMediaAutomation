@@ -1,0 +1,48 @@
+{
+    "name": "SocialMediaDashboard",
+    "private": true,
+    "type": "module",
+    "scripts": 
+    {
+        "dev": "vite",
+        "build": "tsc -p tsconfig.server.json",
+        "build:web": "vite build",
+        "preview": "vite preview",
+        "typecheck": "tsc --noEmit -p tsconfig.json",
+        "check:tools-list": "node scripts/bench/tools-list-guard.js",
+        "check:grammar": "node scripts/bench/grammar-check.js",
+        "check:tasks": "node scripts/bench/validate-tasks.js",
+        "check:docs": "node scripts/bench/check-docs.js",
+        "benchmark:run": "node benchmark/runner.js",
+        "card": "node scripts/card.js",
+        "gate": "node gate/cli.js",
+        "driver": "node scripts/driver.js",
+        "start": "node dist/index.js",
+        "start:http": "node dist/http.js",
+        "onboard": "node onboard-projects.js",
+        "smoke": "node smoke-test.js",
+        "test": "npm run build && node --test \"test/*.test.js\" \"test/build/*.test.js\""
+    },
+    "dependencies": 
+    {
+        "@capacitor/android": "^9.1.1",
+        "@capacitor/core": "^9.1.1",
+        "@capacitor/ios": "^9.1.1",
+        "fastify": "^5.12.8",
+        "pg": "^8.23.1",
+        "react": "^18.2.0",
+        "react-dom": "^18.3.1",
+        "zod": "4.6.7"
+    },
+    "devDependencies": 
+    {
+        "@capacitor/cli": "^9.1.1",
+        "@types/node": "26.6.11",
+        "@types/pg": "^8.23.1",
+        "@types/react": "^18.2.0",
+        "@types/react-dom": "^18.2.0",
+        "@vitejs/plugin-react": "^6.3.1",
+        "typescript": "~6.0.3",
+        "vite": "^8.4.2"
+    }
+}
